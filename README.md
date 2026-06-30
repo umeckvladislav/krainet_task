@@ -164,11 +164,9 @@ docker compose exec user-service pytest users/tests/ -q
 docker compose exec events-service pytest events_app/tests/ -q
 ```
 
-**Windows без Docker:** см. [docs/SETUP_WINDOWS.md](docs/SETUP_WINDOWS.md)
+Postman: `postman/Secret_Santa_API.postman_collection.json`
 
-Postman: импортируй `postman/Secret_Santa_API.postman_collection.json`
-
-## Что демонстрирует проект для стажировки
+## Что демонстрирует проект 
 
 - Django ORM, миграции, DRF View/APIView
 - JWT + refresh + logout blacklist
@@ -184,8 +182,3 @@ Postman: импортируй `postman/Secret_Santa_API.postman_collection.json`
 
 См. `.env.example`.
 
-## Дополнительная документация
-
-- [docs/BACKEND_BASICS.md](docs/BACKEND_BASICS.md) — полная теория backend для стажировки (23 раздела)
-- [docs/PROJECT_WALKTHROUGH.md](docs/PROJECT_WALKTHROUGH.md) — разбор проекта по файлам и сценариям
-- [docs/SETUP_WINDOWS.md](docs/SETUP_WINDOWS.md) — установка WSL2 + Docker на Windows
