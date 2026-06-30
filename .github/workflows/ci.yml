@@ -1,0 +1,32 @@
+name: CI
+
+on:
+  push:
+    branches: [main, master]
+  pull_request:
+
+jobs:
+  test:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+
+      - name: Install dependencies
+        run: pip install -r requirements-base.txt
+
+      - name: Local unit tests
+        run: python scripts/run_local_tests.py
+
+      - name: Docker integration tests
+        run: |
+          docker compose up --build -d
+          python scripts/test_api_integration.py
+        working-directory: .
+
+      - name: Tear down
+        if: always()
+        run: docker compose down -v

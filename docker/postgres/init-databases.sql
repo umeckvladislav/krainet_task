@@ -1,0 +1,8 @@
+CREATE DATABASE user_db;
+CREATE DATABASE wishlist_db;
+CREATE DATABASE events_db;
+CREATE DATABASE chat_db;
+GRANT ALL PRIVILEGES ON DATABASE user_db TO secret_santa;
+GRANT ALL PRIVILEGES ON DATABASE wishlist_db TO secret_santa;
+GRANT ALL PRIVILEGES ON DATABASE events_db TO secret_santa;
+GRANT ALL PRIVILEGES ON DATABASE chat_db TO secret_santa;
